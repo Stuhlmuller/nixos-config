@@ -6,7 +6,7 @@
     casks = [
       "codex"
       "obsidian"
-      "superset"
+      "zed"
     ];
   };
 }
