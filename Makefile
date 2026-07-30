@@ -23,7 +23,7 @@ switch:
 
 verify:
 	darwin-version
-	@command -v darwin-rebuild codex curl direnv gh git gpg jq nixfmt obsidian rg
+	@command -v cordium darwin-rebuild codex curl direnv gh git gpg jq nixfmt obsidian rg
 	@test -d /Applications/Obsidian.app
 	@test -d /Applications/Zed.app
 
