@@ -5,6 +5,7 @@ with pkgs;
   gh
   git
   gnupg
+  herdr
   jq
   nixfmt
   ripgrep
