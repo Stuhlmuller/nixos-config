@@ -104,11 +104,49 @@ Use `make check` to validate only, `make build` to build without activating,
 available commands. Override the configuration for another host with
 `make HOST=<host-name>`.
 
-The configuration installs `curl`, Git/GitHub CLI, GnuPG, `jq`, `nixfmt`, and
+The configuration installs `curl`, Jujutsu (`jj`), `ryu`, Git/GitHub CLI, GnuPG, `jq`, `nixfmt`, and
 `ripgrep` for all users. It also installs the Obsidian and Zed apps, the
 Obsidian app CLI, and the Codex CLI; enables Starship with its default prompt;
 and installs MesloLGS Nerd Font. Language runtimes, services, and infrastructure
 CLIs belong in project flakes.
+
+## Commit and stack pull requests
+
+Use `jj` for commits and [jj-ryu](https://github.com/dmmulroy/jj-ryu) for
+stacked PRs. Git remains installed for backend interoperability. Ryu's official
+Apple silicon release is pinned in `packages/jj-ryu.nix`.
+
+The managed jj config uses Rodman's existing name, email, and GPG signing key
+when `USER=themanofrod`. The private key must already be available to GnuPG.
+User and repository jj configuration can override these defaults.
+
+After applying with `make`, initialize each existing Git checkout once:
+
+```sh
+jj git init --colocate
+gh auth login                 # Once, if GitHub CLI is not already authenticated
+ryu auth github test
+```
+
+Create one bookmark per PR in a linear stack:
+
+```sh
+jj git fetch
+jj new 'trunk()'
+# Edit files for the first PR; jj snapshots changes automatically.
+jj commit -m "Add first change"
+jj bookmark create feat-first -r @-
+# Edit files for the second PR.
+jj commit -m "Add second change"
+jj bookmark create feat-second -r @-
+ryu track --all
+ryu submit --dry-run
+ryu submit
+```
+
+To revise a PR, run `jj edit feat-first`, edit its files, then
+`jj new feat-second` to return above the stack before running `ryu submit`.
+Jj rebases descendants automatically. Use `ryu sync` to sync with the remote.
 
 ## Repository layout
 

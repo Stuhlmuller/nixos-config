@@ -7,7 +7,9 @@ with pkgs;
   gnupg
   herdr
   jq
+  jujutsu
   nixfmt
   ripgrep
+  (callPackage ./jj-ryu.nix { })
   starship
 ]
