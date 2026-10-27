@@ -9,6 +9,7 @@ with pkgs;
   jq
   jujutsu
   nixfmt
+  pi-coding-agent
   ripgrep
   (callPackage ./jj-ryu.nix { })
   starship
