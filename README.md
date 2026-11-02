@@ -3,6 +3,24 @@
 `nix-darwin` configuration for Rodman's Apple silicon Mac. Applying it installs
 the base command-line tools system-wide and enables `direnv` for project flakes.
 
+## Linux development shell
+
+On x86_64 or ARM64 Linux with Nix and flakes enabled, enter the shell with:
+
+```sh
+nix develop
+```
+
+Or use it without cloning this repository:
+
+```sh
+nix develop github:Stuhlmuller/nixos-config
+```
+
+The shell provides the shared CLI tools in `packages/cli.nix`, including Git,
+GitHub CLI, Jujutsu, Pi, and `nixfmt`. Ryu is excluded because its pinned binary
+is macOS-only. Language runtimes belong in project flakes.
+
 ## Onboard the Mac
 
 Complete the one-time prerequisites below, then run `make` from this repository.
@@ -158,6 +176,7 @@ lib/                       Constructors shared by system outputs
 modules/darwin/            Small, reusable nix-darwin configuration modules
 packages/                  Package collections grouped by purpose
 profiles/darwin/           Roles composed from reusable modules
+shells/                    Development shell configurations
 themes/                    Shared application theme presets
 users/                     User identity and user-specific system settings
 ```
