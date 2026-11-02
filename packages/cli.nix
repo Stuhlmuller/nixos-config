@@ -11,6 +11,6 @@ with pkgs;
   nixfmt
   pi-coding-agent
   ripgrep
-  (callPackage ./jj-ryu.nix { })
   starship
 ]
+++ lib.optionals stdenv.hostPlatform.isDarwin [ (callPackage ./jj-ryu.nix { }) ]
