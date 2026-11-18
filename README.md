@@ -193,7 +193,13 @@ user object without repeating the username.
 
 ## Repository skills
 
-Project-scoped Codex skills live in `.agents/skills/`:
+Codex skills live in `.agents/skills/`. The nix-darwin configuration also installs
+them under `/etc/codex/skills/`, making them available in every project after
+`make` activates the configuration. Personal skills remain untouched. New skill
+directories containing `SKILL.md` are included automatically on the next rebuild.
+Restart Codex if the installed skills do not appear.
+
+Available skills:
 
 - `nix-add-flake`: introduce a project flake and development shell.
 - `nix-shell-missing-package`: run a one-off missing tool.
