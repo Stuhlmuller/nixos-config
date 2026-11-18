@@ -190,3 +190,19 @@ Each user directory owns its hardcoded identity and platform modules. For
 example, `users/themanofrod/default.nix` declares the account name and points to
 that user's nix-darwin module. Other parts of the configuration consume this
 user object without repeating the username.
+
+## Repository skills
+
+Project-scoped Codex skills live in `.agents/skills/`:
+
+- `nix-add-flake`: introduce a project flake and development shell.
+- `nix-shell-missing-package`: run a one-off missing tool.
+- `direnv-allow`: review and authorize `.envrc`.
+- `nix-rebuild-shell`: reload an existing development environment.
+- `nix-add-shell-package`: add a persistent project tool.
+- `nix-update-inputs`: update selected lock-file dependencies.
+- `nix-validate-config`: check and build without activating the system.
+
+Each skill links to official documentation, including the
+[NixOS manual](https://nixos.org/manual/nixos/stable/) for system configuration
+and the Nix, Nixpkgs, and direnv references for development environments.
