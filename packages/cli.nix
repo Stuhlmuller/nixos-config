@@ -1,6 +1,7 @@
 { pkgs }:
 with pkgs;
 [
+  (callPackage ./babeltele.nix { })
   curl
   gh
   git
