@@ -24,6 +24,10 @@
       primaryUser = import ./users/themanofrod;
     in
     {
+      packages = nixpkgs.lib.genAttrs [ "aarch64-darwin" "aarch64-linux" "x86_64-linux" ] (system: {
+        babeltele = nixpkgs.legacyPackages.${system}.callPackage ./packages/babeltele.nix { };
+      });
+
       devShells = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (system: {
         default = import ./shells/linux.nix {
           pkgs = nixpkgs.legacyPackages.${system};
