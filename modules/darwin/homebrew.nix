@@ -7,6 +7,7 @@
 
     casks = [
       "codex"
+      "ghostty"
       "obsidian"
       "zed"
     ];
