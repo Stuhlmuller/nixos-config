@@ -8,6 +8,11 @@
       url = "github:nix-darwin/nix-darwin/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -15,11 +20,12 @@
       self,
       nixpkgs,
       nix-darwin,
+      home-manager,
       ...
     }:
     let
       mkDarwinSystem = import ./lib/mk-darwin-system.nix {
-        inherit self nix-darwin;
+        inherit self nix-darwin home-manager;
       };
       primaryUser = import ./users/themanofrod;
     in
