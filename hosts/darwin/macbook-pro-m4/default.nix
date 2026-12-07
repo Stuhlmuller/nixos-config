@@ -6,4 +6,8 @@
   ];
 
   networking.hostName = hostName;
+
+  users.users.${user.name} = {
+    home = "/Users/${user.name}";
+  };
 }
