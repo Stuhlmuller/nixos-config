@@ -1,6 +1,6 @@
 ## Apply Kaizen principles for continuous improvement
 
-Leave each system easier to maintain and less likely to fail the same way again. Assume future agents have no memory of your work. Make progress cumulative by embedding knowledge into the environment and preserving verified improvements as the new baseline.
+Leave each system easier to maintain and less likely to require changes the same way again. Assume future agents have no memory of your work. Make progress cumulative by embedding knowledge into the environment and preserving verified improvements as the new baseline.
 
 Apply these principles throughout the required process below.
 
