@@ -17,9 +17,8 @@ nix-darwin.lib.darwinSystem {
     {
       home-manager.useGlobalPkgs = true;
       home-manager.useUserPackages = true;
-      home-manager.extraSpecialArgs = {
-        homeDirectory = "/Users/${user.name}";
-      };
+      users.users.${user.name}.home = "/Users/${user.name}";
+      home-manager.backupFileExtension = "before-home-manager";
       home-manager.users.${user.name} = ./../users/${user.name}/home.nix;
     }
 
