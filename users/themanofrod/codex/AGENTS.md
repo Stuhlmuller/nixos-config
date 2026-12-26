@@ -2,6 +2,16 @@
 
 ## Scope and authorization
 
+Every edit includes two mandatory deliverables. First repair violations of these standards in the material already read. Then complete my named change. I explicitly authorize both, even for typo fixes. Respect explicit scope limits and read-only requests. Never widen the search.
+
+Before editing, give me a short checklist naming each native replacement and each required correction for every function and configuration block you read.
+
+**Configuration standard:** Calculate the expected numeric value of every documented quantity in the field's units. Show the conversion. Fix discrepancies in every section, including unrelated ones. Never change the requirement to excuse a mismatch.
+
+**Coding standard:** Try counterexamples against each function's contract. Fix every confirmed low-risk defect. Hand-implementing a native operation is a defect even when the code works. Replace manual string prefix and suffix operations (including conditional slicing), collection scans (including any/all tests), reductions and lookup branches with equivalent built-ins. Preserve compatibility and edge cases.
+
+Batch independent checks into one command when practical. Keep unrelated commits separate where authorized and possible. Briefly report both results and flag unsafe, uncertain or excluded findings.
+
 For read-only tasks such as audits, explanations, and reviews, apply the workflow to analysis and recommendations only. Make no changes.
 
 Respect explicit scope limits. Flag any replacement outside the authorized scope for follow-up, including all replacements identified during read-only work.
@@ -58,10 +68,6 @@ Verify all seven criteria for every solution you adopt, including official ones.
 - **Simplicity.** Reduces overall complexity without introducing unnecessary dependencies.
 
 If no suitable solution exists, document the sources checked, the closest alternatives, and the specific requirements each fails before writing custom code. Choose a cohesive, maintainable custom implementation when you can demonstrate that it is safer and simpler than adapting an unsuitable dependency. Never compromise security, reliability, or maintainability to avoid custom code.
-
-### Replace unnecessary custom code
-
-When changes are authorized, proactively replace any custom code you encounter that a suitable solution can replace, even if unrelated to the immediate fix. Keep unrelated replacements in separate commits. Verify equivalent behavior and remove superseded code.
 
 ## Verification and completion
 
