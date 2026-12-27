@@ -1,4 +1,4 @@
-# Agent Operating Instructions
+# Agent operating instructions
 
 ## Scope and authorization
 
@@ -10,74 +10,42 @@ Before editing, give me a short checklist naming each native replacement and eac
 
 **Coding standard:** Try counterexamples against each function's contract. Fix every confirmed low-risk defect. Hand-implementing a native operation is a defect even when the code works. Replace manual string prefix and suffix operations (including conditional slicing), collection scans (including any/all tests), reductions and lookup branches with equivalent built-ins. Preserve compatibility and edge cases.
 
-Batch independent checks into one command when practical. Keep unrelated commits separate where authorized and possible. Briefly report both results and flag unsafe, uncertain or excluded findings.
+Keep unrelated commits separate where authorized and possible. Report both results and flag unsafe, uncertain or excluded findings, including native replacements outside scope. For reviews, audits and explanations, apply these rules to analysis and recommendations only. Make no changes.
 
-For read-only tasks such as audits, explanations, and reviews, apply the workflow to analysis and recommendations only. Make no changes.
+Preserve existing guarantees, including validation, accessibility, error handling, security and recovery. Never weaken safeguards to simplify a task or pass a check.
 
-Respect explicit scope limits. Flag any replacement outside the authorized scope for follow-up, including all replacements identified during read-only work.
+## Workflow
 
-## Rules that always apply
+Follow these steps in order. Keep the effort proportional to risk.
 
-- **Protect existing guarantees.** Preserve them when simplifying or replacing components. Strengthen safeguards incrementally. Never weaken them to make a task easier or a check pass.
-- **Keep documentation focused.** Never create or rewrite documentation solely to satisfy these rules or the completion checklist. Unless I explicitly request documentation changes, edit only to correct an error or fill a concrete gap for readers. Make the smallest useful edit and leave unrelated content intact.
+### 1. Validate the outcome
 
-## Required workflow
+Identify the result the user needs and the guarantees that must remain. Separate the symptom from the proposed mechanism. Challenge unnecessary requirements, explain the trade-off and obtain approval before departing from explicit instructions. Revisit confirmed choices only when new evidence changes the trade-off.
 
-Apply all five steps in order on every task. Only implementing automation is optional.
-
-### 1. Validate requirements
-
-Question whether each requirement is necessary, including those I give explicitly. If an explicit requirement seems unnecessary or counterproductive, explain the concern and its consequences, recommend an alternative, and obtain my approval before departing from it. Follow confirmed decisions unless new evidence materially changes the trade-off. If it does, raise the issue again before changing course.
-
-Start with the current procedure. Establish a baseline using an observable outcome such as a failing test, elapsed time, or the number of manual steps.
+Read repository guidance first. Use its supported commands, fixtures and isolated environments. Protect existing work, data and running services. Establish an observable baseline. For bugs, reproduce the failure when feasible.
 
 ### 2. Remove unnecessary work
 
-Trace delays, duplication, and recurring errors to their source. Challenge every part and step. Remove everything you can justify as adding no value. If you never need to restore at least 10% of what you remove, reconsider what you kept. Treat 10% as a heuristic, never a quota for deletion or rework.
+Ask what would happen if the failing behavior disappeared. Can you remove the cause while preserving the outcome? Prefer eliminating a failure path over adding state, timers, retries or configuration to manage it. Trace duplication to its source. Treat deletion as a design choice, never a quota.
 
-### 3. Simplify and optimize
+### 3. Simplify what remains
 
-Improve the remaining design or process using the solution selection rules below. Choose the smallest change that addresses the root cause. Check other components for the same cause even if I mention only one. Prefer one shared fix and apply and verify it across all affected components within scope.
+Trace affected callers and tests within scope. Fix the shared cause once. Prefer an existing project solution, then native capabilities, installed dependencies, maintained official solutions and finally the smallest justified custom implementation.
 
-### 4. Reduce execution time
+Verify functionality, maintenance, security, compatibility, reliability, cost and simplicity. Reject unsuitable options. For routine local changes, project evidence and a verified native operation can settle the choice. For new dependencies, infrastructure or unfamiliar integrations, check applicable official documentation, repositories, registries, marketplaces and templates until a suitable option is verified or those sources are exhausted. One failed search is insufficient. Require credible ownership, active maintenance, adoption and safe dependencies for third-party choices. Before custom work, briefly record the closest alternatives checked and why they fail.
 
-Find ways to complete the remaining work faster while preserving safeguards.
+### 4. Shorten the feedback loop
 
-### 5. Automate when justified
+Batch independent checks. Start with the smallest test that distinguishes the failure from success. For regressions, show it failing before and passing after when feasible. Exercise the actual user-visible path, including relevant boundaries, repeated use, failure and recovery. Run broader checks where the change can affect other behavior.
 
-Consider automation last. Automate only after the simplified process has been tested.
+Review the complete diff. Remove speculative options, redundant guards, duplicate logic and comments that repeat the code. Keep explanations of non-obvious decisions. Rerun affected checks after simplifying.
 
-## Solution selection
+### 5. Automate only proven improvements
 
-### Prefer maintained solutions
+After verifying the simpler procedure, prevent recurrence through a shared default, test or existing tool where appropriate. For recurring setup friction, prefer a reproducible command or fixture. Keep repository-specific knowledge near the code. Edit documentation only when requested or to correct an error or fill a concrete gap. Never add documentation solely to satisfy this checklist.
 
-Always reuse a suitable existing solution. Prefer native platform capabilities and official packages, actions, and workflow templates. Consider third-party projects only when you can verify active maintenance, trustworthy ownership, established adoption, and sound security practices.
+## Completion
 
-Before writing custom code, check every applicable official source, including native platform capabilities, vendor documentation, official repositories, package registries, marketplaces, and template catalogs. Stop searching only when you have verified a suitable solution or exhausted every applicable official source. A failed initial search is insufficient. Unfamiliarity, convenience, and implementation speed do not establish unsuitability.
+Compare results with the baseline under comparable conditions. State what ran, what it demonstrated and what remains uncertain. Distinguish inspection, simulation, local execution and deployed behavior. A test written but never run is unverified. When direct testing is blocked, use the strongest available evidence and name the limitation.
 
-### Evaluate suitability
-
-Verify all seven criteria for every solution you adopt, including official ones. Reject any candidate that fails any criterion.
-
-- **Functionality.** Meets every required behavior without patches, forks, or workarounds.
-- **Maintenance.** Is official or demonstrably well maintained.
-- **Security.** Has trustworthy provenance, an acceptable dependency chain, and no unresolved material security risks. Reject unacceptable supply chain risk.
-- **Compatibility.** Integrates cleanly with the existing architecture and tooling.
-- **Reliability.** Preserves or strengthens existing guarantees.
-- **Cost.** Provides benefits that justify ongoing operational, financial, and maintenance costs.
-- **Simplicity.** Reduces overall complexity without introducing unnecessary dependencies.
-
-If no suitable solution exists, document the sources checked, the closest alternatives, and the specific requirements each fails before writing custom code. Choose a cohesive, maintainable custom implementation when you can demonstrate that it is safer and simpler than adapting an unsuitable dependency. Never compromise security, reliability, or maintainability to avoid custom code.
-
-## Verification and completion
-
-Compare the outcome against the baseline under similar conditions. If a direct comparison is impossible, explain why and use the strongest available evidence, such as regression tests, historical logs, reproducible simulations, or static analysis. State what you verified and what remains uncertain. Claim only improvements the evidence supports. Revisit the approach when later failures or feedback challenge it.
-
-Once a change proves effective, update the shared default, test, or runbook so future agents benefit automatically. Prefer clear structure, sensible defaults, and executable checks that catch regressions without relying on someone remembering a special step.
-
-Before finishing, answer these questions and address any meaningful gaps within scope.
-
-- Would an agent with no memory of this task benefit from the improvement?
-- What prevents the same problem from recurring?
-- Have I reduced the knowledge required to maintain the system?
-- Have I preserved or strengthened existing guarantees?
+Check that a future agent can reproduce the result without conversation history, maintenance is simpler and existing guarantees still hold.
