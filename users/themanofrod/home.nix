@@ -20,17 +20,7 @@ in
         "/bin/zsh"
         "-f"
         "-c"
-        ''
-          result=0
-          /opt/homebrew/bin/uv cache prune || result=1
-          /opt/homebrew/bin/pre-commit gc || result=1
-          for config in "$HOME"/github-repositories/*/.qlty/qlty.toml(N); do
-            repo=''${config:h:h}
-            [[ -e "$repo/.git" ]] || continue
-            (cd "$repo" && "$HOME/.qlty/bin/qlty" cache prune --no-upgrade-check) || result=1
-          done
-          exit "$result"
-        ''
+        (builtins.readFile ./dev-cache-cleanup.zsh)
       ];
     };
   };
