@@ -10,6 +10,7 @@
       "ghostty"
       "obsidian"
       "zed"
+      "zen"
     ];
   };
 }
